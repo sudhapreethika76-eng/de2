@@ -1,0 +1,139 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f3f3f3;
+  font-family: Arial, sans-serif;
+}
+
+.hero {
+  width: 100%;
+  min-height: 100vh;
+  padding: 30px 60px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  text-decoration: none;
+  margin-left: 30px;
+  color: #333;
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 85vh;
+}
+
+.left {
+  width: 25%;
+}
+
+.left h1 {
+  font-size: 55px;
+  margin-bottom: 20px;
+}
+
+.left p {
+  color: #666;
+  margin-bottom: 30px;
+  line-height: 28px;
+}
+
+.left button {
+  padding: 14px 30px;
+  border: none;
+  background: black;
+  color: white;
+  cursor: pointer;
+  border-radius: 30px;
+}
+
+.center {
+  width: 45%;
+  height: 700px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.model {
+  position: absolute;
+  height: 100%;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 1s ease;
+}
+
+.model.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.right {
+  width: 20%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 25px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  animation: slideUp 0.7s;
+}
+
+.card img {
+  width: 100%;
+  display: block;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(70px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-content {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .left,
+  .center,
+  .right {
+    width: 100%;
+  }
+
+  .right {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .center {
+    height: 500px;
+  }
+
+  .model {
+    height: 90%;
+  }
+}
